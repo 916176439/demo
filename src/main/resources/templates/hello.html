@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 80px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #333; font-size: 2.5rem; margin-bottom: 16px; }
+        p { color: #666; font-size: 1.1rem; margin-bottom: 24px; }
+        .status {
+            display: inline-block;
+            padding: 8px 24px;
+            background: #4caf50;
+            color: white;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .links { margin-top: 28px; }
+        .links a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            background: #667eea;
+            color: white;
+            transition: background 0.3s;
+        }
+        .links a:hover { background: #5a6fd6; }
+        .timestamp { margin-top: 20px; color: #999; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Hello, Spring Boot!</h1>
+        <p>项目已成功启动，一切运行正常。</p>
+        <span class="status">● 服务运行中</span>
+        <div class="links">
+            <a href="/health" target="_blank">健康检查</a>
+            <a href="/api/hello" target="_blank">Hello API</a>
+        </div>
+        <p class="timestamp" th:text="'当前时间：' + ${now}"></p>
+    </div>
+</body>
+</html>
